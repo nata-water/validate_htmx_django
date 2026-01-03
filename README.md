@@ -167,16 +167,11 @@ uv run python manage.py migrate dqw --settings conf.local
 
 ```
 
-* Django Templateを継承して、contents表示用のhtmlを作成
+* contents表示用のhtmlを作成
   * dqw/templates/dqw/hello.html
 
 ```html
-{% extends 'dqw/base.html' %}
-
-{% block body %}
 {{ contents }}
-{% endblock %}
-
 ```
 
 

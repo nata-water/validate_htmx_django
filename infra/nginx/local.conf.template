@@ -1,0 +1,29 @@
+upstream django_server {
+    server django:8000;
+}
+
+
+server {
+
+    listen 80;
+    server_name ${DNS_SERVER_NAME};
+    charset utf-8;
+    client_max_body_size 50M;
+    proxy_buffers 4 128K; # default 8 4k|8k
+    proxy_buffer_size 64k; # default 4k|8k
+    proxy_busy_buffers_size 128k; # default 8k|16k
+
+    root /opt/app/dist;
+    index index.html;
+
+    location /static/ {
+         alias /usr/local/app/dist/;
+    }
+
+    location / {
+        proxy_pass http://django_server;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}

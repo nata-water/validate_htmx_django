@@ -1,0 +1,10 @@
+{% extends 'dqw/base.html' %}
+
+{% block title %}インデックス{% endblock %}
+
+{% block body %}
+    <button hx-get="/dqw/hello" hx-target="#result" class="button is-primary">Djangoのhelloビューを呼ぶよ</button>
+    <h4>実行結果：</h4>
+    <p id="result"></p>
+
+{% endblock %}

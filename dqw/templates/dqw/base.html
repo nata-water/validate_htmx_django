@@ -1,0 +1,11 @@
+{% load static %}
+<html lang="ja">
+<head>
+    <title>{% block title %}dqw base{% endblock %}</title>
+    <link rel="stylesheet" href={% static 'dqw/css/bulma.min.css'  %} />
+    <script src={% static 'dqw/js/htmx.js' %}></script>
+</head>
+<body>
+    {% block body %}{% endblock %}
+</body>
+</html>
